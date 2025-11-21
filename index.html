@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>PhotoPlay — Jeu de réglages photo</title>
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+	<header class="app-header">
+		<h1>PhotoPlay</h1>
+		<p class="subtitle">Jouez avec les réglages et voyez le résultat en direct</p>
+	</header>
+
+	<main class="app">
+		<section class="preview">
+			<canvas id="previewCanvas" aria-label="Aperçu en direct"></canvas>
+			<p class="hint">Déposez vos PNG dans <code>assets/layers/</code> nommés <code>layer1.png</code> … <code>layer7.png</code>. Le plan 4 est la mise au point.</p>
+		</section>
+
+		<section class="controls">
+			<div class="control">
+				<label for="aperture">
+					<span>Diaphragme (profondeur de champ)</span>
+					<small id="apertureLabel">f/5.6</small>
+				</label>
+				<input id="aperture" type="range" min="0" max="7" step="1" value="4" />
+				<div class="legend">
+					<span>f/1.4</span><span>f/16</span>
+				</div>
+			</div>
+
+			<div class="aperture-diagram">
+				<canvas id="apertureCanvas" width="180" height="180" aria-label="Schéma du diaphragme"></canvas>
+				<div class="legend">Ouverture du diaphragme</div>
+			</div>
+
+			<div class="control">
+				<label for="tempsPose">
+					<span>Temps de pose (lumière)</span>
+					<small id="tempsPoseLabel">1/60 s</small>
+				</label>
+				<input id="tempsPose" type="range" min="0" max="12" step="1" value="6" />
+				<div class="legend">
+					<span>1/4000</span><span>1 s</span>
+				</div>
+			</div>
+
+			<div class="control">
+				<label for="iso">
+					<span>ISO (bruit)</span>
+					<small id="isoLabel">ISO 100</small>
+				</label>
+				<input id="iso" type="range" min="0" max="6" step="1" value="0" />
+				<div class="legend">
+					<span>100</span><span>6400</span>
+				</div>
+			</div>
+
+			<div class="actions">
+				<button id="resetBtn">Réinitialiser</button>
+			</div>
+
+			<div class="readouts">
+				<div><strong>Profondeur de champ:</strong> <span id="dofReadout">moyenne</span></div>
+				<div><strong>Exposition relative:</strong> <span id="exposureReadout">1.00× (EV +0.0)</span></div>
+				<div><strong>Grain (ISO):</strong> <span id="grainReadout">léger</span></div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="app-footer">
+		<p>Fermer le diaphragme assombrit l’image; compensez avec un temps de pose plus long ou des ISO plus élevés (au prix du grain).</p>
+	</footer>
+
+	<script src="script.js"></script>
+</body>
+<!--
+	Projet minimal, sans build. Ouvrez simplement index.html dans votre navigateur.
+-->
+</html>
+
+
