@@ -11,6 +11,8 @@
 	const tempsPoseLabel = document.getElementById('tempsPoseLabel');
 	const isoLabel = document.getElementById('isoLabel');
 
+	let tripodAlertShown = false;
+
 	const resetBtn = document.getElementById('resetBtn');
 	const dofReadout = document.getElementById('dofReadout');
 	const exposureReadout = document.getElementById('exposureReadout');
@@ -354,6 +356,14 @@
 	window.addEventListener('resize', resizeCanvas);
 	[aperture, tempsPose, iso].forEach(el => el.addEventListener('input', updateLabels));
 	resetBtn.addEventListener('click', resetControls);
+	// Alerte trépied à partir de 1/60 s
+	tempsPose.addEventListener('input', () => {
+		const t = getShutterSecondsFromIndex(tempsPose.value);
+		if (!tripodAlertShown && t >= BASE_SHUTTER) {
+			tripodAlertShown = true;
+			alert("À partir de 1/60 s, l'usage d'un trépied est obligatoire.");
+		}
+	});
 
 	// Init
 	resizeCanvas();
